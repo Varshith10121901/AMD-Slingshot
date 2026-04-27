@@ -145,9 +145,14 @@ function startAnalysis() {
   const ticker = setInterval(() => { document.getElementById('loadingMsg').textContent = msgs[++i % msgs.length]; }, 700);
 
   let base64Image = null;
+  let mimeType = 'image/jpeg';
   if (hasPhoto) {
     const src = document.getElementById('previewImg').src;
     if (src.startsWith('data:image')) {
+      const match = src.match(/data:(image\/[a-zA-Z+]+);base64,/);
+      if (match) {
+        mimeType = match[1];
+      }
       base64Image = src.split(',')[1];
     }
   }
@@ -159,6 +164,7 @@ function startAnalysis() {
     body: JSON.stringify({
       query: query,
       image_base64: base64Image,
+      mime_type: mimeType,
       context: {
         age: 45,
         conditions: ["Type 2 Diabetes"],

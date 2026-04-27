@@ -17,7 +17,7 @@ def get_client():
             return None
     return None
 
-async def analyze_food(query: str, image: str, context: dict):
+async def analyze_food(query: str, image: str, mime_type: str, context: dict):
     client = get_client()
     
     # If we have a real client and an image, try calling the real API
@@ -27,9 +27,9 @@ async def analyze_food(query: str, image: str, context: dict):
             prompt = f"Analyze this food. The user is {context.get('age')} years old, has {context.get('conditions')}, taking {context.get('medications')}. Respond strictly in JSON format matching exactly this structure: {{\"food_name\": \"Name\", \"risk_level\": \"High/Medium/Low\", \"warning_message\": \"Short warning\", \"nutrition\": {{\"sugar\": 0, \"carbs\": 0, \"fiber\": 0, \"cals\": 0}}, \"suggested_alternatives\": [{{\"name\": \"Alternative Name\", \"price\": 50}}], \"family_adaptation\": {{\"diabetic\": \"...\", \"normal\": \"...\", \"child\": \"...\"}}}}"
             
             response = client.models.generate_content(
-                model='gemini-2.5-flash',
+                model='gemini-2.0-flash',
                 contents=[
-                    types.Part.from_bytes(data=image_bytes, mime_type='image/jpeg'),
+                    types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
                     prompt
                 ]
             )

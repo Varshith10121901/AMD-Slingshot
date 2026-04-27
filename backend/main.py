@@ -36,6 +36,7 @@ class UserContext(BaseModel):
 class AnalysisRequest(BaseModel):
     query: str
     image_base64: Optional[str] = None
+    mime_type: Optional[str] = "image/jpeg"
     context: UserContext
 
 
@@ -51,6 +52,7 @@ async def analyze_meal(request: AnalysisRequest):
         result = await analyze_food(
             query=request.query,
             image=request.image_base64,
+            mime_type=request.mime_type,
             context=request.context.dict()
         )
         return {"status": "success", "data": result}
